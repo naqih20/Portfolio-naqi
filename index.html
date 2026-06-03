@@ -118,11 +118,32 @@
         }
 
         .hero-content{
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 4rem;
-        }
+    display: flex;
+    align-items: center;       /* vertical center */
+    justify-content: space-between;
+    gap: 4rem;
+}
+
+/* LEFT SIDE */
+        .hero-text{
+    flex: 1;
+    max-width: 600px;
+}
+
+/* RIGHT SIDE */
+        .hero-image{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+        .hero-image img{
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,.5));
+}
 
         .hero h2 {
             font-size: 1.25rem;
@@ -481,14 +502,6 @@
     flex: 1;
     max-width: 650px;
 }
-.hero-cutout{
-    width: 320px;
-    max-width: 40vw;
-    height: auto;
-
-    filter: drop-shadow(0 20px 40px rgba(0,0,0,.5));
-    transition: transform .4s ease;
-}
 
 .hero:hover .hero-cutout{
     transform: translateY(-10px);
@@ -537,9 +550,9 @@
         text-align: center;
     }
 
-    .hero-cutout{
-        width: 200px;
+    .hero-image img{
         margin-top: 2rem;
+        width: 220px;
     }
 }
 
@@ -566,6 +579,7 @@
 
     <div class="container hero-content">
 
+        <!-- LEFT: TEXT -->
         <div class="hero-text">
             <h2>Decoding The Frame</h2>
             <h1>Videographer &<br>Photographer</h1>
@@ -579,12 +593,13 @@
             </div>
         </div>
 
-        <!-- ✅ IMAGE INSIDE -->
-        <img class="hero-cutout"
-            src="/Photos/cutout.png"
-            alt="">
+        <!-- RIGHT: IMAGE -->
+        <div class="hero-image">
+            <img src="/Photos/cutout.png" alt="Cutout Portrait">
         </div>
-    </section>
+
+    </div>
+</section>
 
     <section id="about">
         <div class="container">
