@@ -117,8 +117,11 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        .hero-content {
-            max-width: 800px;
+        .hero-content{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 4rem;
         }
 
         .hero h2 {
@@ -470,22 +473,18 @@
         }
     
 /* HERO CUTOUT OVERLAY IMAGE */
-.hero{
-    overflow:hidden;
+.hero {
+    position: relative;
+    overflow: hidden;
 }
 .hero-text{
     flex: 1;
     max-width: 650px;
 }
 .hero-cutout{
-    position: relative;
-    right: -65%;
-    bottom: auto;
-
-    width: min(32vw, 420px);
+    width: 320px;
+    max-width: 40vw;
     height: auto;
-
-    z-index: 5;
 
     filter: drop-shadow(0 20px 40px rgba(0,0,0,.5));
     transition: transform .4s ease;
@@ -533,28 +532,14 @@
     object-fit:cover;
 }
 @media (max-width: 768px) {
-
     .hero-content{
-        display:block;
-        position:relative;
+        flex-direction: column;
+        text-align: center;
     }
 
     .hero-cutout{
-        position:absolute;
-        right:0;
-        bottom:120px;
-        width:220px;
-        z-index:5;
-    }
-
-    .hero-text{
-        max-width:100%;
-        padding-right:120px;
-    }
-
-    .hero-title-bg{
-        font-size:4rem;
-        left:50%;
+        width: 200px;
+        margin-top: 2rem;
     }
 }
 
@@ -577,28 +562,28 @@
     </nav>
 
     <section class="hero" id="home">
-        <div class="hero-title-bg">PORTFOLIO</div>
-        <!-- Replace this URL with your own PNG cutout image -->
-        <img class="hero-cutout" src="Photos/IMG_20260603_122700.jpg-removebg-preview.png" alt="Cutout Portrait">
-        <div class="container hero-content">
+    <div class="hero-title-bg">PORTFOLIO</div>
+
+    <div class="container hero-content">
 
         <div class="hero-text">
-        <h2>Decoding The Frame</h2>
-        <h1>Videographer &<br>Photographer</h1>
-        <p>
-            Currently navigating my interest in visual storytelling and pursuing Computer Science & Engineering at Integral University, using a technical foundation as a lens to explore visual architecture.
-        </p>
+            <h2>Decoding The Frame</h2>
+            <h1>Videographer &<br>Photographer</h1>
+            <p>
+                Currently navigating my interest in visual storytelling and pursuing Computer Science & Engineering at Integral University, using a technical foundation as a lens to explore visual architecture.
+            </p>
 
-        <div class="cta-group">
-            <a href="#feed" class="btn">Explore Work</a>
-            <a href="#contact" class="btn secondary">Contact Infrastructure</a>
+            <div class="cta-group">
+                <a href="#feed" class="btn">Explore Work</a>
+                <a href="#contact" class="btn secondary">Contact Infrastructure</a>
+            </div>
         </div>
-    </div>
 
-    <img class="hero-cutout"
-        src=""
-        alt="Cutout Portrait">
-</div>
+        <!-- ✅ IMAGE INSIDE -->
+        <img class="hero-cutout"
+            src="/Photos/IMG_20260603_122700.jpg-removebg-preview.png"
+            alt="Cutout Portrait">
+        </div>
     </section>
 
     <section id="about">
