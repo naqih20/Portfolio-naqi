@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naqi Hasan | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #ffffff;
+            --accent-muted: #888888;
+            --border-color: #222222;
+            --card-bg: #121212;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Utility Classes & Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 8rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--accent-muted);
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 1px;
+            background-color: var(--border-color);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4.5rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h2 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--accent-muted);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--accent-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border: 1px solid var(--text-color);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background-color: var(--text-color);
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            color: var(--bg-color);
+        }
+
+        .btn:hover::after {
+            height: 100%;
+        }
+
+        .btn.secondary {
+            border-color: var(--border-color);
+            color: var(--accent-muted);
+        }
+
+        .btn.secondary:hover {
+            border-color: var(--text-color);
+            color: var(--text-color);
+        }
+
+        .btn.secondary::after {
+            display: none;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .about-text p {
+            color: var(--accent-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .interactive-frame {
+            position: relative;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .interactive-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: var(--transition);
+            filter: grayscale(100%);
+        }
+
+        .interactive-frame:hover img {
+            opacity: 1;
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .frame-overlay {
+            position: absolute;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: var(--accent-muted);
+            bottom: 1rem;
+            right: 1rem;
+            background: rgba(10,10,10,0.8);
+            padding: 0.2rem 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Expertise Cards */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .expertise-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            transition: var(--transition);
+        }
+
+        .expertise-card:hover {
+            border-color: var(--text-color);
+            transform: translateY(-5px);
+        }
+
+        .expertise-card h3 {
+            font-size: 1.25rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .expertise-card p {
+            color: var(--accent-muted);
+            font-size: 0.95rem;
+        }
+
+        /* TEDx / Leadership Feature */
+        .tedx-banner {
+            background: #111111;
+            border: 1px solid var(--border-color);
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .tedx-badge {
+            color: #ff2b06; /* Traditional TED Red accent keeps it authentic but integrated */
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+        }
+
+        .tedx-badge span {
+            color: var(--text-color);
+            font-size: 1.2rem;
+            display: block;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            margin-top: 0.5rem;
+        }
+
+        .tedx-tags {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.4rem 0.8rem;
+            border: 1px solid var(--border-color);
+            color: var(--accent-muted);
+        }
+
+        /* Metrics Table & Impact */
+        .impact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .metric-item {
+            border-left: 2px solid var(--text-color);
+            padding-left: 1.5rem;
+        }
+
+        .metric-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-muted);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            color: var(--accent-muted);
+        }
+
+        tr:hover td {
+            color: var(--text-color);
+            background: rgba(255,255,255,0.02);
+        }
+
+        td {
+            color: var(--accent-muted);
+            transition: var(--transition);
+        }
+
+        /* Visual Feed */
+        .feed-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .feed-item {
+            position: relative;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            aspect-ratio: 4/5;
+        }
+
+        .feed-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: var(--transition);
+        }
+
+        .feed-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.03);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-method h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-method p, .contact-method a {
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .contact-method a:hover {
+            text-decoration: underline;
+            color: var(--text-color);
+        }
+
+        footer {
+            padding: 3rem 0;
+            font-size: 0.8rem;
+            color: var(--accent-muted);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .about-grid, .tedx-banner, .impact-layout {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .tedx-banner { padding: 2rem; }
+            section { padding: 5rem 0; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .feed-grid { grid-template-columns: 1fr; }
+            .cta-group { flex-direction: column; }
+            .metric-number { font-size: 2.5rem; }
+        }
+    
+/* HERO CUTOUT OVERLAY IMAGE */
+.hero{
+    overflow:hidden;
+}
+.hero-text{
+    flex: 1;
+    max-width: 650px;
+}
+.hero-cutout{
+    position: relative;
+    right: -65%;
+    bottom: auto;
+
+    width: min(32vw, 420px);
+    height: auto;
+
+    z-index: 5;
+
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,.5));
+    transition: transform .4s ease;
+}
+
+.hero:hover .hero-cutout{
+    transform: translateY(-10px);
+}
+.hero:hover .hero-cutout{
+    transform:translateY(-8px) scale(1.02);
+}
+.hero-title-bg{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    font-size:clamp(6rem,18vw,15rem);
+    font-weight:900;
+    opacity:.08;
+    z-index:1;
+    white-space:nowrap;
+}
+.hero-content{
+    position: relative;
+    z-index: 2;
+    max-width: none;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+}
+
+/* TEDX BACKGROUND IMAGE */
+.tedx-banner{
+    background:
+    linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1400&q=80');
+    background-size:cover;
+    background-position:center;
+}
+
+/* VISUAL FEED PLACEHOLDERS */
+.feed-item img{
+    object-fit:cover;
+}
+
+</style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">NAQI HASAN</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#expertise">Expertise</a>
+                <a href="#tedx">TEDx</a>
+                <a href="#impact">Impact</a>
+                <a href="#feed">Feed</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-title-bg">PORTFOLIO</div>
+        <!-- Replace this URL with your own PNG cutout image -->
+        <img class="hero-cutout" src="Photos/IMG_20260603_122700.jpg-removebg-preview.png" alt="Cutout Portrait">
+        <div class="container hero-content">
+
+        <div class="hero-text">
+        <h2>Decoding The Frame</h2>
+        <h1>Videographer &<br>Photographer</h1>
+        <p>
+            Currently navigating my interest in visual storytelling and pursuing Computer Science & Engineering at Integral University, using a technical foundation as a lens to explore visual architecture.
+        </p>
+
+        <div class="cta-group">
+            <a href="#feed" class="btn">Explore Work</a>
+            <a href="#contact" class="btn secondary">Contact Infrastructure</a>
+        </div>
+    </div>
+
+    <img class="hero-cutout"
+        src=""
+        alt="Cutout Portrait">
+</div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">01 / About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Decoding the binary, capturing the frame.</h3>
+                    <p>Explored my interest in videography and photography through multiple college events, which served as an experimental lab for my first year. I create compelling visual stories that resonate with audiences.</p>
+                    <p>I don't just record events; I translate campus culture into high-definition narratives, blending logic with cinematic aesthetics. I curated a visual feeds on Instagram that capture the essence of Integral University through a cinematic lens, showcasing the dynamic energy and unique perspectives of campus life.
+                    </p>
+                </div>
+                <div class="interactive-frame">
+                    <img src="Photos/ABOUTPIC.jpeg" alt="Geometric Architectural Framing">
+                    <div class="frame-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise">
+        <div class="container">
+            <h2 class="section-title">02 / Expertise Domains</h2>
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <h3>Videography</h3>
+                    <p>High-energy event coverage, cinematic b-rolls, and movement-based storytelling using advanced stabilization techniques.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>Photography</h3>
+                    <p>Capturing the decisive moment. Expert in street photography, abstract architecture, and dramatic event portraiture.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>Filmography</h3>
+                    <p>The art of the sequence. Narrative short films with an intentional focus on lighting design, pacing, and precise color science.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tedx">
+        <div class="container">
+            <h2 class="section-title">03 / Leadership</h2>
+            <div class="tedx-banner">
+                <div class="tedx-badge">
+                    TEDx
+                    <span>MEDIA TEAM</span>
+                </div>
+                <div>
+                    <h3>Media Team Lead & Digital Growth</h3>
+                    <p style="color: var(--accent-muted); margin-bottom: 1rem;">Orchestrated the media blueprint for TEDx Integral University. Beyond event cinematography, I spearheaded creative content workflows and structural social media promotion.</p>
+                    <p style="color: var(--accent-muted);">Crafted viral trailers and strategic digital campaigns that expanded the event's reach across platforms.</p>
+                    <div class="tedx-tags">
+                        <span class="tag">Digital Strategy</span>
+                        <span class="tag">Social Media Growth</span>
+                        <span class="tag">Content Marketing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact">
+        <div class="container">
+            <h2 class="section-title">04 / Performance & Campus Footprint</h2>
+            <div class="impact-layout">
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-number">50+</div>
+                        <div class="metric-label">Videos Curated</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-number">20k+</div>
+                        <div class="metric-label">Average Content Reach</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-number">100k+</div>
+                        <div class="metric-label">Professional Dashboard Views reached</div>
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Organization</th>
+                                <th>Designation</th>
+                                <th>Primary Focus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TEDx Integral University</td>
+                                <td>Media Team Lead</td>
+                                <td>Event Branding & Social Promotion</td>
+                            </tr>
+                            <tr>
+                                <td>Tech Club</td>
+                                <td>Active Participant</td>
+                                <td> Social media management and content creation</td>
+                            </tr>
+                            <tr>
+                                <td>Film Club</td>
+                                <td>Collaborator</td>
+                                <td>Content Creation & Event Documentation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="feed">
+        <div class="container">
+            <h2 class="section-title">05 / Visual Feed</h2>
+            <div style="margin-bottom: 2rem; font-family: monospace; font-size: 0.9rem; color: var(--accent-muted);">@BY.NAQIII_ // CURATED ON INSTAGRAM THROUGH A CINEMATIC LENS</div>
+            <div class="feed-grid">
+                <div class="feed-item">
+                    <img src="Photos/PIC4.jpeg" alt="Cinematic Portrait Shadow Play">
+                </div>
+                <div class="feed-item">
+                    <img src="Photos/pic2.jpg.png" alt="Cinematic Portrait Shadow Play">
+                </div>
+                <div class="feed-item">
+                    <img src="Photos/photo3.jpeg" alt="Cinematic Production Rig">
+                </div>
+                <div class="feed-item">
+                    <img src="Photos/pic1.jpg.png" alt="Cinematic Production Rig">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="border-bottom: none;">
+        <div class="container">
+            <h2 class="section-title">06 / Connect</h2>
+            <h3>Let's start the conversation.</h3>
+            <div class="contact-grid">
+                <div class="contact-method">
+                    <h4>Instagram</h4>
+                    <p><a href="https://instagram.com/by.naqiii_" target="_blank">@by.naqiii_</a></p>
+                </div>
+                <div class="contact-method">
+                    <h4>Email ID</h4>
+                    <p><a href="mailto:naqih207@gmail.com">naqih207@gmail.com</a></p>
+                </div>
+                <div class="contact-method">
+                    <h4>Phone / Contact</h4>
+                    <p><a href="tel:+919565357132">+91 95653 57132</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="container">
+        <div>INTEGRAL UNIVERSITY | LUCKNOW</div>
+        <div><a href="#home">BACK TO TOP ↑</a></div>
+    </footer>
+
+</body>
+</html>
